@@ -1,3 +1,4 @@
+
 let gameboard = ["X", "X",  "X", "", "", "", "", "", ""];
 
 let playerOne = {
@@ -39,3 +40,35 @@ function gameLogic(gameboard, playerOne, playerTwo) {
     }
 }
 gameLogic(gameboard, playerOne, playerTwo);
+
+const bodyDiv = document.querySelector(".bodyDiv");
+let displayContainer = document.createElement("div");
+
+displayContainer.style.width = "100px"
+displayContainer.style.height = "200px"
+displayContainer.style.backgroundColor = "red"
+
+document.body.appendChild(displayContainer);
+
+console.log(gameboard)
+
+function creatingGrid(gameboard) {
+    const gridContainer = document.getElementById("grid");
+
+    let rowDiv;
+
+
+    for (let i = 0; i < gameboard.length; i++) {
+        if (i % 3 === 0 ) {
+            rowDiv = document.createElement("div")
+            rowDiv.classList.add("row");
+            gridContainer.appendChild(rowDiv);
+        }
+        const cell = document.createElement("span");
+        cell.textContent = gameboard[i];
+        cell.classList.add("cell");
+
+        rowDiv.appendChild(cell)
+    }
+}
+creatingGrid(gameboard);
