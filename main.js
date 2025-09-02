@@ -1,0 +1,41 @@
+let gameboard = ["X", "X",  "X", "", "", "", "", "", ""];
+
+let playerOne = {
+    name: "Steve",
+    marker: "X"
+};
+let playerTwo = {
+    name: "Stephanie",
+    marker: "O"
+};
+function Player(name, marker) {
+    this.name = name;
+    this.marker = marker;
+}
+console.log(gameboard)
+
+function gameLogic(gameboard, playerOne, playerTwo) {
+    let winningNumberCombos = [
+        [0, 1, 2],
+        [3, 4, 5],
+        [6, 7, 8],
+        [0, 3, 6],
+        [1, 4, 7], 
+        [2, 5, 8],
+        [0, 4, 8],
+        [2, 4, 6]
+    ]
+    function checkWin(player) {
+        return winningNumberCombos.some(combo => 
+            combo.every(index => gameboard[index] === player.marker) 
+        );
+    }
+    if (checkWin(playerOne)) {
+        console.log(`${playerOne.name} wins the game!`);
+    } else if (checkWin(playerTwo)) {
+        console.log(`${playerTwo.name} wins the game!`)
+    } else {
+        console.log("No winner")
+    }
+}
+gameLogic(gameboard, playerOne, playerTwo);
